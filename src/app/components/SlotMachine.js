@@ -11,7 +11,7 @@ import {
 import LeaderboardModal from './LeaderboardModal';
 import AchievementsModal from './AchievementsModal';
 
-const CONTRACT_ADDRESS = "0x5E3214CaAcA95Fd86b42a904F1E7624117F4921E";
+const CONTRACT_ADDRESS = "0x779bbfD5523e30B8BAbEFB3410b6E22B0b5370C7";
 const SKALE_RPC_URL = "https://testnet-rpc.fair.cloud";
 
 const SLOT_MACHINE_ABI = [
@@ -467,19 +467,6 @@ const WinAnimation = ({ isActive, amount, symbols, pointsEarned, onComplete }) =
                 <DollarSign className="w-4 h-4" />
               </div>
             </div>
-            
-            {pointsEarned > 0 && (
-              <div className="bg-black/20 rounded-xl p-4 border border-white/10">
-                <div className="text-3xl font-black text-cyan-300">
-                  +{pointsEarned}
-                </div>
-                <div className="text-xs text-cyan-200 uppercase tracking-widest font-medium flex items-center justify-center gap-2">
-                  <Star className="w-3 h-3" />
-                  POINTS EARNED
-                  <Star className="w-3 h-3" />
-                </div>
-              </div>
-            )}
             
             <div className="space-y-3">
               <p className={`text-sm ${tierStyle.text} font-medium`}>
@@ -1170,46 +1157,6 @@ const CyberpunkSlotMachine = () => {
                     />
                   ))}
                 </div>
-
-                {lastResult && !isSpinning && !showWinEffect && (
-                  <div className="mt-10 text-center">
-                    <div className={`inline-block px-6 py-4 rounded-xl border-2 animate-pulse ${
-                      lastResult.isWin 
-                        ? 'bg-gradient-to-r from-green-500/20 to-yellow-500/20 border-green-400/60' 
-                        : lastResult.payout > 0
-                        ? 'bg-gradient-to-r from-blue-500/20 to-cyan-500/20 border-blue-400/60'
-                        : 'bg-gradient-to-r from-gray-500/20 to-red-500/20 border-gray-400/60'
-                    }`}>
-                      <div className={`text-2xl font-black flex items-center justify-center gap-3 ${
-                        lastResult.isWin 
-                          ? 'text-green-400' 
-                          : lastResult.payout > 0
-                          ? 'text-blue-400'
-                          : 'text-gray-400'
-                      }`}>
-                        {lastResult.isWin ? (
-                          <>
-                            <Trophy className="w-6 h-6 text-yellow-400" />
-                            <span>WIN +{lastResult.payout}</span>
-                            <Trophy className="w-6 h-6 text-yellow-400" />
-                          </>
-                        ) : lastResult.payout > 0 ? (
-                          <>
-                            <Star className="w-6 h-6 text-blue-400" />
-                            <span>BONUS +{lastResult.payout}</span>
-                          </>
-                        ) : (
-                          <span>Try Again</span>
-                        )}
-                      </div>
-                      {lastResult.pointsEarned > 0 && (
-                        <div className="text-sm text-cyan-400 mt-2">
-                          +{lastResult.pointsEarned} points earned
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                )}
               </div>
 
               <div className="bg-gradient-to-r from-gray-900/60 to-black/60 rounded-xl p-6 border border-cyan-500/20">
